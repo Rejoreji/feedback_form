@@ -1,10 +1,10 @@
-import { Poppins } from 'next/font/google';
+import { Luckiest_Guy } from 'next/font/google';
 import './globals.css';
 
-const poppins = Poppins({
+const luckiestGuy = Luckiest_Guy({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500'],
-  variable: '--font-poppins',
+  weight: '400',
+  variable: '--font-luckiest-guy',
 });
 
 export const metadata = {
@@ -18,10 +18,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body 
-        suppressHydrationWarning 
-        className="font-poppins bg-[#fae588] text-black antialiased selection:bg-black selection:text-white"
+    <html lang="en" className={luckiestGuy.variable}>
+      <body
+        suppressHydrationWarning
+        className="font-luckiest bg-white text-black antialiased selection:bg-black selection:text-white"
       >
         {children}
       </body>

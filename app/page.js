@@ -52,7 +52,7 @@ function CustomerFeedbackFormContent() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-white text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black">
+      <div className="min-h-screen bg-[#ffdd00] text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black">
         <div className="my-auto space-y-8 text-center sm:text-left">
           <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-neutral-400">
             Submission Confirmed
@@ -66,24 +66,24 @@ function CustomerFeedbackFormContent() {
         </div>
 
         <footer className="border-t border-black pt-4 text-center sm:text-left text-[10px] uppercase tracking-[0.2em] font-thin text-neutral-400">
-          Restaurant Operations ©
+          Yumm Keralam
         </footer>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#fae588] text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
+    <div className="min-h-screen bg-[#ffa200] text-[#3a5a40] font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
       
       {/* Editorial Header */}
       <header className="border-b border-black pb-6">
-        <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-neutral-400">
+        <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-[#3a5a40] ">
           Yumm Keralam Guest Evaluation
         </span>
         <h1 className="text-2xl sm:text-3xl font-extralight tracking-tight uppercase mt-1">
           Your Dining Experience
         </h1>
-        <div className="flex gap-4 text-[11px] font-thin text-neutral-500 tracking-widest mt-2 uppercase">
+        <div className="flex gap-4 text-[11px] font-thin text-[#3a5a40]  tracking-widest mt-2 uppercase">
           <span>Table #{tableNumber}</span>
           <span>•</span>
           <span>Bill #{billNumber}</span>
@@ -95,7 +95,7 @@ function CustomerFeedbackFormContent() {
         
         {/* Rating Grid */}
         <div className="space-y-3">
-          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-[#3a5a40] ">
             Overall Rating (1 to 5)
           </label>
           <div className="grid grid-cols-5 border-t border-l border-black">
@@ -106,8 +106,8 @@ function CustomerFeedbackFormContent() {
                 onClick={() => setRating(num)}
                 className={`h-14 font-extralight text-lg border-r border-b border-black transition-colors duration-150 ${
                   rating === num
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-neutral-100'
+                    ? 'bg-[#3a5a40] text-white'
+                    : 'bg-white text-[#3a5a40]  hover:bg-neutral-100'
                 }`}
               >
                 {num}
@@ -119,7 +119,7 @@ function CustomerFeedbackFormContent() {
         {/* Dynamic Tag Selector */}
         {rating > 0 && (
           <div className="space-y-3 pt-2">
-            <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+            <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-[#3a5a40] ">
               Key Factors
             </label>
             <div className="flex flex-wrap gap-2">
@@ -132,7 +132,7 @@ function CustomerFeedbackFormContent() {
                     onClick={() => toggleTag(tag)}
                     className={`text-[10px] uppercase tracking-wider font-light px-3 py-2 border transition-colors duration-150 ${
                       isSelected
-                        ? 'bg-black text-white border-black'
+                        ? 'bg-[#3a5a40] text-white border-black'
                         : 'bg-white text-neutral-700 border-neutral-300 hover:border-black'
                     }`}
                   >
@@ -146,28 +146,28 @@ function CustomerFeedbackFormContent() {
 
         {/* Written Notes */}
         <div className="space-y-2">
-          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-[#3a5a40] ">
             Additional Comments (Optional)
           </label>
           <textarea
             rows="3"
             value={comments}
             onChange={(e) => setComments(e.target.value)}
-            className="w-full bg-white border border-black p-3 text-xs sm:text-sm font-light text-black placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black rounded-none"
+            className="w-full bg-white border border-black p-3 text-xs sm:text-sm font-light text-[#3a5a40]  placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black rounded-none"
             placeholder="Share specific observations regarding food or service..."
           />
         </div>
 
         {/* Phone Input */}
         <div className="space-y-2">
-          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-[#3a5a40] ">
             Contact Number (Optional)
           </label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full bg-white border border-black p-3 text-xs sm:text-sm font-light text-black placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black rounded-none"
+            className="w-full bg-white border border-black p-3 text-xs sm:text-sm font-light text-[#3a5a40] placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black rounded-none"
             placeholder="Enter mobile number"
           />
         </div>
@@ -176,14 +176,14 @@ function CustomerFeedbackFormContent() {
         <button
           type="submit"
           disabled={rating === 0 || isSubmitting}
-          className="w-full bg-black text-white font-normal uppercase text-xs tracking-[0.25em] py-4 border border-black hover:bg-neutral-800 transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
+          className="w-full bg-[#3a5a40]  text-white font-normal uppercase text-xs tracking-[0.25em] py-4 border border-black hover:bg-neutral-800 transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
         >
           {isSubmitting ? 'Recording...' : 'Submit Evaluation'}
         </button>
       </form>
 
       {/* Footer */}
-      <footer className="border-t border-black pt-4 w-full text-center  sm:text-left text-[10px] uppercase tracking-[0.2em] font-thin text-neutral-400">
+      <footer className="border-t border-black pt-4 w-full text-center  sm:text-left text-[10px] uppercase tracking-[0.2em] font-thin text-[#3a5a40]">
         Yumm Keralam
       </footer>
     </div>
