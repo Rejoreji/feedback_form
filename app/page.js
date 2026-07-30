@@ -2,6 +2,7 @@
 
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Image from 'next/image';
 
 function CustomerFeedbackFormContent() {
   const searchParams = useSearchParams();
@@ -73,17 +74,41 @@ function CustomerFeedbackFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#ffe97f] text-[#3a5a40] p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
+    <div className="relative min-h-screen bg-[#F8C630] text-[#4E7931] p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide overflow-hidden">
       
-      {/* Editorial Header (Centered) */}
-      <header className="border-b border-black pb-6 text-center">
-        <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-[#3a5a40] block">
-          Yumm Keralam Guest Evaluation
+      {/* Large Banana Leaf Peeking In From Outside Left Edge */}
+      <div className="absolute -left-12 top-4 w-40 h-40 pointer-events-none z-0 -rotate-1 opacity-90">
+        <Image
+          src="/banana-leaf.png"
+          alt="Banana Leaf Accent"
+          width={160}
+          height={160}
+          className="object-contain"
+        />
+      </div>
+
+      {/* Editorial Header with Logo */}
+      <header className="relative z-10 border-b border-black pb-6 text-center">
+        
+        {/* Brand Logo */}
+        <div className="flex justify-center mb-3">
+          <Image
+            src="/logo.webp"
+            alt="Yumm Keralam Logo"
+            width={90}
+            height={90}
+            className="object-contain"
+            priority
+          />
+        </div>
+
+        <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-[#4E7931] block">
+          Guest Evaluation
         </span>
         <h1 className="text-2xl sm:text-3xl tracking-tight uppercase mt-1">
           Your Dining Experience
         </h1>
-        <div className="flex justify-center gap-4 text-[11px] text-[#3a5a40] tracking-widest mt-2 uppercase">
+        <div className="flex justify-center gap-4 text-[11px] text-[#4E7931] tracking-widest mt-2 uppercase">
           <span>Table #{tableNumber}</span>
           <span>•</span>
           <span>Bill #{billNumber}</span>
@@ -91,7 +116,7 @@ function CustomerFeedbackFormContent() {
       </header>
 
       {/* Main Interactive Form */}
-      <form onSubmit={handleSubmit} className="my-auto py-8 space-y-8">
+      <form onSubmit={handleSubmit} className="relative z-10 my-auto py-8 space-y-8">
         
         {/* Rating Grid */}
         <div className="space-y-3">
@@ -183,7 +208,7 @@ function CustomerFeedbackFormContent() {
       </form>
 
       {/* Footer */}
-      <footer className="border-t border-black pt-4 w-full text-center text-[10px] uppercase tracking-[0.2em] text-[#3a5a40]">
+      <footer className="relative z-10 border-t border-black pt-4 w-full text-center text-[10px] uppercase tracking-[0.2em] text-[#3a5a40]">
         Yumm Keralam
       </footer>
     </div>
@@ -192,7 +217,7 @@ function CustomerFeedbackFormContent() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#fdd85d] text-black p-8">Loading form...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#ffe97f] text-black p-8">Loading form...</div>}>
       <CustomerFeedbackFormContent />
     </Suspense>
   );
