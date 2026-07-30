@@ -9,6 +9,11 @@ const poppins = Poppins({
 
 export const metadata = {
   title: 'Guest Experience | Feedback',
+  description: 'Provide feedback for your dining experience.',
+  icons: {
+    icon: '/logo.webp',
+    apple: '/logo.webp',
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -16,7 +21,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={poppins.variable}>
       <body 
         suppressHydrationWarning 
-        className="font-poppins bg-white text-black antialiased selection:bg-black selection:text-white"
+        className="font-poppins bg-[#fae588] text-black antialiased selection:bg-black selection:text-white"
       >
         {children}
       </body>

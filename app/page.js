@@ -73,7 +73,7 @@ function CustomerFeedbackFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
+    <div className="min-h-screen bg-[#fae588] text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
       
       {/* Editorial Header */}
       <header className="border-b border-black pb-6">
