@@ -52,7 +52,7 @@ function CustomerFeedbackFormContent() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#fdd85d] text-black p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black">
+      <div className="min-h-screen bg-[#ffe97f] text-black p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black">
         <div className="my-auto space-y-8 text-center">
           <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-neutral-600 block">
             Submission Confirmed
@@ -73,7 +73,7 @@ function CustomerFeedbackFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fdd85d] text-[#3a5a40] p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
+    <div className="min-h-screen bg-[#ffe97f] text-[#3a5a40] p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
       
       {/* Editorial Header (Centered) */}
       <header className="border-b border-black pb-6 text-center">
