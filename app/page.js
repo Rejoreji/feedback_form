@@ -1,65 +1,199 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+import React, { useState, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+
+function CustomerFeedbackFormContent() {
+  const searchParams = useSearchParams();
+  const tableNumber = searchParams.get('table') || 'Takeaway';
+  const billNumber = searchParams.get('bill') || 'N/A';
+
+  const [rating, setRating] = useState(0);
+  const [selectedTags, setSelectedTags] = useState([]);
+  const [comments, setComments] = useState('');
+  const [phone, setPhone] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const tagsList = ['Food Quality', 'Service Speed', 'Cleanliness', 'Hospitality', 'Portion Size'];
+
+  const toggleTag = (tag) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (rating === 0) return;
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tableNumber,
+          billNumber,
+          rating,
+          selectedTags,
+          comments,
+          phone,
+        }),
+      });
+
+      if (res.ok) setSubmitted(true);
+    } catch (err) {
+      alert('Failed to submit feedback. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen bg-white text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black">
+        <div className="my-auto space-y-8 text-center sm:text-left">
+          <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-neutral-400">
+            Submission Confirmed
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extralight tracking-tight uppercase border-b border-black pb-6">
+            Thank You
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xs sm:text-sm font-light text-neutral-600 leading-relaxed tracking-wide">
+            Your notes have been recorded directly for our management team. We appreciate your time in helping us refine our hospitality.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <footer className="border-t border-black pt-4 text-center sm:text-left text-[10px] uppercase tracking-[0.2em] font-thin text-neutral-400">
+          Restaurant Operations ©
+        </footer>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-black font-poppins font-light p-6 sm:p-12 flex flex-col justify-between max-w-150 mx-auto border-x border-black tracking-wide">
+      
+      {/* Editorial Header */}
+      <header className="border-b border-black pb-6">
+        <span className="text-[10px] uppercase tracking-[0.3em] font-normal text-neutral-400">
+          Yumm Keralam Guest Evaluation
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-extralight tracking-tight uppercase mt-1">
+          Your Dining Experience
+        </h1>
+        <div className="flex gap-4 text-[11px] font-thin text-neutral-500 tracking-widest mt-2 uppercase">
+          <span>Table #{tableNumber}</span>
+          <span>•</span>
+          <span>Bill #{billNumber}</span>
         </div>
-      </main>
+      </header>
+
+      {/* Main Interactive Form */}
+      <form onSubmit={handleSubmit} className="my-auto py-8 space-y-8">
+        
+        {/* Rating Grid */}
+        <div className="space-y-3">
+          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+            Overall Rating (1 to 5)
+          </label>
+          <div className="grid grid-cols-5 border-t border-l border-black">
+            {[1, 2, 3, 4, 5].map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => setRating(num)}
+                className={`h-14 font-extralight text-lg border-r border-b border-black transition-colors duration-150 ${
+                  rating === num
+                    ? 'bg-black text-white'
+                    : 'bg-white text-black hover:bg-neutral-100'
+                }`}
+              >
+                {num}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Dynamic Tag Selector */}
+        {rating > 0 && (
+          <div className="space-y-3 pt-2">
+            <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+              Key Factors
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {tagsList.map((tag) => {
+                const isSelected = selectedTags.includes(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => toggleTag(tag)}
+                    className={`text-[10px] uppercase tracking-wider font-light px-3 py-2 border transition-colors duration-150 ${
+                      isSelected
+                        ? 'bg-black text-white border-black'
+                        : 'bg-white text-neutral-700 border-neutral-300 hover:border-black'
+                    }`}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Written Notes */}
+        <div className="space-y-2">
+          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+            Additional Comments (Optional)
+          </label>
+          <textarea
+            rows="3"
+            value={comments}
+            onChange={(e) => setComments(e.target.value)}
+            className="w-full bg-white border border-black p-3 text-xs sm:text-sm font-light text-black placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black rounded-none"
+            placeholder="Share specific observations regarding food or service..."
+          />
+        </div>
+
+        {/* Phone Input */}
+        <div className="space-y-2">
+          <label className="block text-[10px] uppercase tracking-[0.25em] font-medium text-black">
+            Contact Number (Optional)
+          </label>
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="w-full bg-white border border-black p-3 text-xs sm:text-sm font-light text-black placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-black rounded-none"
+            placeholder="Enter mobile number"
+          />
+        </div>
+
+        {/* Submit Action */}
+        <button
+          type="submit"
+          disabled={rating === 0 || isSubmitting}
+          className="w-full bg-black text-white font-normal uppercase text-xs tracking-[0.25em] py-4 border border-black hover:bg-neutral-800 transition-all duration-200 disabled:opacity-20 disabled:cursor-not-allowed"
+        >
+          {isSubmitting ? 'Recording...' : 'Submit Evaluation'}
+        </button>
+      </form>
+
+      {/* Footer */}
+      <footer className="border-t border-black pt-4 w-full text-center  sm:text-left text-[10px] uppercase tracking-[0.2em] font-thin text-neutral-400">
+        Yumm Keralam
+      </footer>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white text-black p-8 font-poppins font-thin">Loading form...</div>}>
+      <CustomerFeedbackFormContent />
+    </Suspense>
   );
 }
