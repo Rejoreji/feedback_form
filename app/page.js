@@ -86,6 +86,15 @@ function CustomerFeedbackFormContent() {
           className="object-contain"
         />
       </div>
+      <div className="absolute -right-20 top-4 w-40 h-40 pointer-events-none z-0 scale-x-[-1] opacity-90">
+        <Image
+          src="/banana-leaf2.png"
+          alt="Banana Leaf Accent"
+          width={160}
+          height={160}
+          className="object-contain"
+        />
+      </div>
 
       {/* Editorial Header with Logo */}
       <header className="relative z-10 border-b border-black pb-6 text-center">
