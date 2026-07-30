@@ -81,10 +81,10 @@ export default function AdminDashboard() {
       <div className="min-h-screen bg-white text-black font-poppins font-light flex items-center justify-center p-6">
         <div className="w-full max-w-sm border border-black p-8 space-y-6">
           <div className="border-b border-black pb-4">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-neutral-400 font-normal">
+            <span className="text-[10px] uppercase tracking-[0.3em] text-neutral-400 font-normal block">
               Restricted Access
             </span>
-            <h1 className="text-2xl font-extralight tracking-tight uppercase mt-1">
+            <h1 className="text-2xl font-light tracking-tight uppercase mt-1">
               Admin Login
             </h1>
           </div>
@@ -104,7 +104,7 @@ export default function AdminDashboard() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full border border-black p-3 text-xs font-light focus:outline-none focus:ring-1 focus:ring-black rounded-none"
+                className="w-full border border-black p-3 text-xs font-light focus:outline-none focus:ring-1 focus:ring-black rounded-none font-poppins"
                 placeholder="Enter username"
                 required
               />
@@ -118,7 +118,7 @@ export default function AdminDashboard() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full border border-black p-3 text-xs font-light focus:outline-none focus:ring-1 focus:ring-black rounded-none"
+                className="w-full border border-black p-3 text-xs font-light focus:outline-none focus:ring-1 focus:ring-black rounded-none font-poppins"
                 placeholder="Enter password"
                 required
               />
@@ -127,7 +127,7 @@ export default function AdminDashboard() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full bg-black text-white font-normal uppercase text-xs tracking-[0.25em] py-3.5 border border-black hover:bg-neutral-800 transition-all duration-200 mt-2 disabled:opacity-50"
+              className="w-full bg-black text-white font-normal uppercase text-xs tracking-[0.25em] py-3.5 border border-black hover:bg-neutral-800 transition-all duration-200 mt-2 disabled:opacity-50 font-poppins"
             >
               {isLoggingIn ? 'Authenticating...' : 'Authenticate'}
             </button>
@@ -149,7 +149,7 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-white text-black font-poppins font-light p-8 sm:p-14 tracking-wide max-w-350 mx-auto">
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-black pb-6 mb-12">
         <div>
-          <span className="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-normal">
+          <span className="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-normal block">
             Operational Overview
           </span>
           <h1 className="text-3xl sm:text-4xl font-extralight tracking-tight uppercase mt-1">
@@ -159,13 +159,13 @@ export default function AdminDashboard() {
         <div className="flex items-center gap-4 mt-4 sm:mt-0">
           <button
             onClick={fetchFeedback}
-            className="text-[11px] uppercase tracking-[0.2em] font-normal border border-black px-4 py-2 hover:bg-black hover:text-white transition-all duration-200"
+            className="text-[11px] uppercase tracking-[0.2em] font-normal border border-black px-4 py-2 hover:bg-black hover:text-white transition-all duration-200 font-poppins"
           >
             Refresh
           </button>
           <button
             onClick={handleLogout}
-            className="text-[11px] uppercase tracking-[0.2em] font-normal bg-black text-white px-4 py-2 hover:bg-neutral-800 transition-all duration-200"
+            className="text-[11px] uppercase tracking-[0.2em] font-normal bg-black text-white px-4 py-2 hover:bg-neutral-800 transition-all duration-200 font-poppins"
           >
             Logout
           </button>
@@ -189,7 +189,7 @@ export default function AdminDashboard() {
           </span>
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-extralight tracking-tighter">{avgRating}</span>
-            <span className="text-xs font-thin text-neutral-400">/ 5.0</span>
+            <span className="text-xs font-normal text-neutral-400">/ 5.0</span>
           </div>
         </div>
 
@@ -219,11 +219,11 @@ export default function AdminDashboard() {
         </div>
 
         {loading ? (
-          <div className="py-20 text-center text-xs tracking-widest uppercase font-thin text-neutral-400">
+          <div className="py-20 text-center text-xs tracking-widest uppercase font-light text-neutral-400">
             Loading Records...
           </div>
         ) : feedbacks.length === 0 ? (
-          <div className="py-20 text-center text-xs tracking-widest uppercase font-thin text-neutral-400">
+          <div className="py-20 text-center text-xs tracking-widest uppercase font-light text-neutral-400">
             No feedback entries recorded yet.
           </div>
         ) : (
@@ -250,14 +250,14 @@ export default function AdminDashboard() {
                         </span>
                       </div>
                       
-                      <div className="text-[11px] font-thin text-neutral-500 tracking-wider space-x-2 pt-1">
+                      <div className="text-[11px] font-normal text-neutral-500 tracking-wider space-x-2 pt-1">
                         <span>TABLE #{item.tableNumber}</span>
                         <span>•</span>
                         <span>BILL #{item.billNumber}</span>
                       </div>
 
-                      <div className="text-[10px] font-thin text-neutral-400 tracking-widest uppercase">
-                        {new Date(item.createdAt).toLocaleString('en-US', {
+                      <div className="text-[10px] font-normal text-neutral-400 tracking-widest uppercase">
+                        {new Date(item.createdAt).toLocaleString('en-IN', {
                           month: 'short',
                           day: 'numeric',
                           hour: '2-digit',
@@ -272,7 +272,7 @@ export default function AdminDashboard() {
                           {item.selectedTags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-[10px] uppercase tracking-wider font-thin border border-neutral-300 text-neutral-700 px-2.5 py-0.5"
+                              className="text-[10px] uppercase tracking-wider font-normal border border-neutral-300 text-neutral-700 px-2.5 py-0.5"
                             >
                               {tag}
                             </span>
@@ -285,7 +285,7 @@ export default function AdminDashboard() {
                           "{item.comments}"
                         </p>
                       ) : (
-                        <p className="text-xs font-thin italic text-neutral-400">
+                        <p className="text-xs font-light italic text-neutral-400">
                           No written comment left.
                         </p>
                       )}
@@ -299,7 +299,7 @@ export default function AdminDashboard() {
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[10px] font-thin text-neutral-400 uppercase tracking-widest">
+                        <span className="text-[10px] font-normal text-neutral-400 uppercase tracking-widest">
                           Anonymous
                         </span>
                       )}

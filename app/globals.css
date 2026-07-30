@@ -29,4 +29,5 @@ body {
 
 @theme {
 --font-luckiest: var(--font-luckiest-guy), system-ui, sans-serif;
+--font-poppins: var(--font-poppins), system-ui, sans-serif;
 }
